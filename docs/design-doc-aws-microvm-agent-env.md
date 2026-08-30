@@ -1,5 +1,11 @@
 # Design Document: AWS MicroVM による AI エージェント向け隔離実行環境
 
+## 全体像
+
+![AWS MicroVM による AI エージェント隔離実行環境の全体アーキテクチャ](images/architecture-overview.svg)
+
+ローカルからは性質の異なる2本の経路（制御プレーン: IAM 認可 / データプレーン: JWE トークン認可）が伸び、MicroVM からの egress は VPC egress connector 経由で NAT・Network Firewall に統一される。詳細は Background と Proposal を参照。
+
 ## Scope
 
 AI エージェント（Claude Code）を VPC 内リソース（RDS 等）にアクセスできる隔離環境で実行するための基盤を、AWS MicroVM を用いて構築する。
