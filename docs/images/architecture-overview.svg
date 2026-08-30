@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" font-family="ui-sans-serif, system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="ui-sans-serif, system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif">
   <defs>
     <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L8,3 L0,6 Z" fill="#60a5fa"/>
@@ -15,126 +15,125 @@
   </defs>
 
   <!-- background -->
-  <rect x="0" y="0" width="1280" height="860" rx="12" fill="#0f172a"/>
+  <rect x="0" y="0" width="1400" height="900" rx="12" fill="#0f172a"/>
 
   <!-- title -->
-  <text x="640" y="44" text-anchor="middle" font-size="22" font-weight="bold" fill="#f1f5f9">AWS MicroVM による AI エージェント隔離実行環境 — 全体像</text>
+  <text x="700" y="44" text-anchor="middle" font-size="22" font-weight="bold" fill="#f1f5f9">AWS MicroVM による AI エージェント隔離実行環境 — 全体像</text>
 
   <!-- ===== Column 1: developer local ===== -->
-  <rect x="40" y="280" width="230" height="250" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-  <text x="155" y="310" text-anchor="middle" font-size="16" font-weight="bold" fill="#e2e8f0">開発者ローカル</text>
-  <rect x="60" y="330" width="190" height="70" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="155" y="358" text-anchor="middle" font-size="13" fill="#cbd5e1">CLI ラッパー</text>
-  <text x="155" y="378" text-anchor="middle" font-size="12" fill="#94a3b8">agent-vm up / shell / down</text>
-  <text x="155" y="430" text-anchor="middle" font-size="11" fill="#94a3b8">長期クレデンシャルは保持しない</text>
-  <text x="155" y="448" text-anchor="middle" font-size="11" fill="#94a3b8">手元にあるのは 30 分で失効する</text>
-  <text x="155" y="466" text-anchor="middle" font-size="11" fill="#94a3b8">シェルトークンのみ</text>
-  <text x="155" y="500" text-anchor="middle" font-size="11" fill="#94a3b8">DB の中身はローカルを経由しない</text>
+  <rect x="40" y="290" width="240" height="250" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <text x="160" y="320" text-anchor="middle" font-size="16" font-weight="bold" fill="#e2e8f0">開発者ローカル</text>
+  <rect x="60" y="345" width="200" height="70" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="160" y="373" text-anchor="middle" font-size="13" fill="#cbd5e1">CLI ラッパー</text>
+  <text x="160" y="393" text-anchor="middle" font-size="12" fill="#94a3b8">agent-vm up / shell / down</text>
+  <text x="160" y="443" text-anchor="middle" font-size="11" fill="#94a3b8">長期クレデンシャルは保持しない</text>
+  <text x="160" y="461" text-anchor="middle" font-size="11" fill="#94a3b8">手元にあるのは 30 分で失効する</text>
+  <text x="160" y="479" text-anchor="middle" font-size="11" fill="#94a3b8">シェルトークンのみ</text>
+  <text x="160" y="512" text-anchor="middle" font-size="11" fill="#94a3b8">DB の中身はローカルを経由しない</text>
 
   <!-- ===== Column 2: control plane ===== -->
-  <rect x="340" y="90" width="290" height="190" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
-  <text x="485" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#93c5fd">制御プレーン（IAM 認可）</text>
-  <text x="485" y="148" text-anchor="middle" font-size="13" fill="#e2e8f0">MicroVM 制御 API（Lambda）</text>
-  <text x="360" y="178" font-size="12" fill="#cbd5e1">・run-microvm</text>
-  <text x="360" y="198" font-size="12" fill="#cbd5e1">・create-microvm-shell-auth-token</text>
-  <text x="360" y="218" font-size="12" fill="#cbd5e1">・terminate-microvm</text>
-  <text x="360" y="248" font-size="11" fill="#94a3b8">Identity Center の一時クレデンシャルで認可</text>
+  <rect x="350" y="90" width="300" height="190" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="500" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#93c5fd">制御プレーン（IAM 認可）</text>
+  <text x="500" y="148" text-anchor="middle" font-size="13" fill="#e2e8f0">MicroVM 制御 API（Lambda）</text>
+  <text x="375" y="178" font-size="12" fill="#cbd5e1">・run-microvm</text>
+  <text x="375" y="198" font-size="12" fill="#cbd5e1">・create-microvm-shell-auth-token</text>
+  <text x="375" y="218" font-size="12" fill="#cbd5e1">・terminate-microvm</text>
+  <text x="375" y="248" font-size="11" fill="#94a3b8">Identity Center の一時クレデンシャルで認可</text>
 
   <!-- CloudTrail -->
-  <rect x="395" y="315" width="180" height="45" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-dasharray="5 4"/>
-  <text x="485" y="343" text-anchor="middle" font-size="12" fill="#cbd5e1">CloudTrail（監査ログ）</text>
-  <path d="M485 280 L485 307" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+  <rect x="410" y="320" width="180" height="45" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="500" y="348" text-anchor="middle" font-size="12" fill="#cbd5e1">CloudTrail（監査ログ）</text>
+  <path d="M500 280 L500 312" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
 
   <!-- ===== Column 2: data plane ===== -->
-  <rect x="340" y="430" width="290" height="170" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
-  <text x="485" y="460" text-anchor="middle" font-size="16" font-weight="bold" fill="#5eead4">データプレーン（JWE 認可）</text>
-  <text x="485" y="488" text-anchor="middle" font-size="13" fill="#e2e8f0">MicroVM 専用 HTTPS エンドポイント</text>
-  <text x="360" y="518" font-size="12" fill="#cbd5e1">・X-aws-proxy-auth: JWE トークン必須</text>
-  <text x="360" y="538" font-size="12" fill="#cbd5e1">・MicroVM ID / ポート / 期限にスコープ</text>
-  <text x="360" y="558" font-size="12" fill="#cbd5e1">・SHELL_INGRESS（標準の pty 接続）</text>
-  <text x="360" y="584" font-size="11" fill="#94a3b8">認証なしのオプションは存在しない</text>
+  <rect x="350" y="440" width="300" height="170" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="500" y="470" text-anchor="middle" font-size="16" font-weight="bold" fill="#5eead4">データプレーン（JWE 認可）</text>
+  <text x="500" y="498" text-anchor="middle" font-size="13" fill="#e2e8f0">MicroVM 専用 HTTPS エンドポイント</text>
+  <text x="375" y="528" font-size="12" fill="#cbd5e1">・X-aws-proxy-auth: JWE トークン必須</text>
+  <text x="375" y="548" font-size="12" fill="#cbd5e1">・MicroVM ID / ポート / 期限にスコープ</text>
+  <text x="375" y="568" font-size="12" fill="#cbd5e1">・SHELL_INGRESS（標準の pty 接続）</text>
+  <text x="375" y="594" font-size="11" fill="#94a3b8">認証なしのオプションは存在しない</text>
 
   <!-- ===== Column 3: MicroVM ===== -->
-  <rect x="690" y="330" width="230" height="260" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
-  <text x="805" y="360" text-anchor="middle" font-size="16" font-weight="bold" fill="#c4b5fd">MicroVM（ARM64）</text>
-  <rect x="710" y="378" width="190" height="50" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="805" y="408" text-anchor="middle" font-size="13" fill="#e2e8f0">Claude Code（claude）</text>
-  <rect x="710" y="440" width="190" height="66" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="805" y="464" text-anchor="middle" font-size="12" fill="#cbd5e1">実行ロール</text>
-  <text x="805" y="484" text-anchor="middle" font-size="11" fill="#94a3b8">/run フックで起動後に</text>
-  <text x="805" y="500" text-anchor="middle" font-size="11" fill="#94a3b8">一時クレデンシャルを取得</text>
-  <text x="805" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">起動 約2秒 / 最大8時間で自動終了</text>
-  <text x="805" y="550" text-anchor="middle" font-size="11" fill="#94a3b8">アイドルでサスペンド（復帰 約1秒）</text>
-  <text x="805" y="574" text-anchor="middle" font-size="11" fill="#94a3b8">カーネル共有なし（VM レベル隔離）</text>
+  <rect x="720" y="330" width="240" height="260" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="840" y="360" text-anchor="middle" font-size="16" font-weight="bold" fill="#c4b5fd">MicroVM（ARM64）</text>
+  <rect x="740" y="378" width="200" height="50" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="840" y="408" text-anchor="middle" font-size="13" fill="#e2e8f0">Claude Code（claude）</text>
+  <rect x="740" y="440" width="200" height="66" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="840" y="464" text-anchor="middle" font-size="12" fill="#cbd5e1">実行ロール</text>
+  <text x="840" y="484" text-anchor="middle" font-size="11" fill="#94a3b8">/run フックで起動後に</text>
+  <text x="840" y="500" text-anchor="middle" font-size="11" fill="#94a3b8">一時クレデンシャルを取得</text>
+  <text x="840" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">起動 約2秒 / 最大8時間で自動終了</text>
+  <text x="840" y="550" text-anchor="middle" font-size="11" fill="#94a3b8">アイドルでサスペンド（復帰 約1秒）</text>
+  <text x="840" y="574" text-anchor="middle" font-size="11" fill="#94a3b8">カーネル共有なし（VM レベル隔離）</text>
 
   <!-- ===== External: Anthropic API ===== -->
-  <rect x="970" y="90" width="270" height="70" rx="10" fill="#1e293b" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="1105" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#f9a8d4">Anthropic API</text>
-  <text x="1105" y="140" text-anchor="middle" font-size="12" fill="#cbd5e1">パッケージレジストリ（許可先のみ）</text>
+  <rect x="1030" y="90" width="300" height="70" rx="10" fill="#1e293b" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1180" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#f9a8d4">Anthropic API</text>
+  <text x="1180" y="140" text-anchor="middle" font-size="12" fill="#cbd5e1">パッケージレジストリ（許可先のみ）</text>
 
   <!-- ===== Column 4: VPC ===== -->
-  <rect x="970" y="250" width="270" height="430" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
-  <text x="1105" y="278" text-anchor="middle" font-size="16" font-weight="bold" fill="#fcd34d">VPC（プライベート）</text>
-  <rect x="990" y="292" width="230" height="58" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="1105" y="315" text-anchor="middle" font-size="12" fill="#e2e8f0">VPC egress connector</text>
-  <text x="1105" y="335" text-anchor="middle" font-size="11" fill="#94a3b8">ENI + SG（多数の VM で共用）</text>
-  <rect x="1040" y="382" width="180" height="46" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="1130" y="410" text-anchor="middle" font-size="12" fill="#e2e8f0">RDS（プライベート IP）</text>
-  <rect x="1040" y="452" width="180" height="46" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="1130" y="472" text-anchor="middle" font-size="12" fill="#e2e8f0">EFS</text>
-  <text x="1130" y="490" text-anchor="middle" font-size="11" fill="#94a3b8">作業内容の永続化</text>
-  <rect x="1040" y="528" width="180" height="42" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="1130" y="554" text-anchor="middle" font-size="12" fill="#e2e8f0">NAT Gateway</text>
-  <rect x="1040" y="596" width="180" height="56" rx="6" fill="#0f172a" stroke="#475569"/>
-  <text x="1130" y="618" text-anchor="middle" font-size="12" fill="#e2e8f0">Network Firewall /</text>
-  <text x="1130" y="636" text-anchor="middle" font-size="12" fill="#e2e8f0">egress プロキシ</text>
+  <rect x="1030" y="240" width="300" height="480" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1180" y="270" text-anchor="middle" font-size="16" font-weight="bold" fill="#fcd34d">VPC（プライベート）</text>
+  <rect x="1055" y="285" width="250" height="60" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="1180" y="308" text-anchor="middle" font-size="12" fill="#e2e8f0">VPC egress connector</text>
+  <text x="1180" y="328" text-anchor="middle" font-size="11" fill="#94a3b8">ENI + SG（多数の VM で共用）</text>
+  <rect x="1105" y="390" width="200" height="48" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="1205" y="419" text-anchor="middle" font-size="12" fill="#e2e8f0">RDS（プライベート IP）</text>
+  <rect x="1105" y="470" width="200" height="52" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="1205" y="491" text-anchor="middle" font-size="12" fill="#e2e8f0">EFS</text>
+  <text x="1205" y="509" text-anchor="middle" font-size="11" fill="#94a3b8">作業内容の永続化</text>
+  <rect x="1105" y="550" width="200" height="44" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="1205" y="577" text-anchor="middle" font-size="12" fill="#e2e8f0">NAT Gateway</text>
+  <rect x="1105" y="630" width="200" height="60" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="1205" y="653" text-anchor="middle" font-size="12" fill="#e2e8f0">Network Firewall /</text>
+  <text x="1205" y="673" text-anchor="middle" font-size="12" fill="#e2e8f0">egress プロキシ</text>
 
   <!-- ===== arrows ===== -->
   <!-- local -> control plane -->
-  <path d="M270 330 L305 330 L305 185 L332 185" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
-  <text x="290" y="250" font-size="11" fill="#93c5fd" transform="rotate(-90 290 250)" text-anchor="middle">API 呼び出し</text>
+  <path d="M280 340 L315 340 L315 185 L342 185" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="300" y="255" font-size="11" fill="#93c5fd" transform="rotate(-90 300 255)" text-anchor="middle">API 呼び出し</text>
 
   <!-- local -> data plane -->
-  <path d="M270 480 L332 505" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow-teal)"/>
-  <text x="300" y="472" font-size="11" fill="#5eead4" text-anchor="middle">シェル接続</text>
+  <path d="M280 490 L342 515" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text x="310" y="482" font-size="11" fill="#5eead4" text-anchor="middle">シェル接続</text>
 
   <!-- control plane -> MicroVM -->
-  <path d="M630 150 L805 150 L805 322" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-blue)"/>
-  <text x="718" y="140" font-size="11" fill="#93c5fd" text-anchor="middle">起動 / 終了 / トークン発行</text>
+  <path d="M650 150 L840 150 L840 322" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-blue)"/>
+  <text x="748" y="140" font-size="11" fill="#93c5fd" text-anchor="middle">起動 / 終了 / トークン発行</text>
 
   <!-- data plane -> MicroVM -->
-  <path d="M630 515 L682 490" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow-teal)"/>
-  <text x="656" y="530" font-size="11" fill="#5eead4" text-anchor="middle">pty</text>
+  <path d="M650 525 L712 495" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text x="678" y="538" font-size="11" fill="#5eead4" text-anchor="middle">pty</text>
 
   <!-- MicroVM -> connector -->
-  <path d="M920 420 L950 420 L950 321 L982 321" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
-  <text x="938" y="380" font-size="11" fill="#fcd34d" transform="rotate(-90 938 380)" text-anchor="middle">全 egress</text>
+  <path d="M960 430 L1000 430 L1000 315 L1047 315" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="988" y="378" font-size="11" fill="#fcd34d" transform="rotate(-90 988 378)" text-anchor="middle">全 egress</text>
 
-  <!-- connector trunk and branches -->
-  <path d="M1010 350 L1010 617" fill="none" stroke="#fbbf24" stroke-width="2"/>
-  <path d="M1010 405 L1032 405" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
-  <path d="M1010 475 L1032 475" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
-  <path d="M1010 549 L1032 549" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <!-- connector -> RDS / EFS / NAT (trunk ends at NAT) -->
+  <path d="M1075 345 L1075 414 L1097 414" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M1075 414 L1075 496 L1097 496" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M1075 496 L1075 572 L1097 572" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
 
   <!-- NAT -> Firewall -->
-  <path d="M1130 570 L1130 588" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M1205 594 L1205 622" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
 
   <!-- Firewall -> Anthropic (outside VPC, up the right edge) -->
-  <path d="M1220 624 L1258 624 L1258 125 L1248 125" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
-  <text x="1252" y="380" font-size="11" fill="#fcd34d" transform="rotate(-90 1252 380)" text-anchor="middle">許可した宛先のみ通過</text>
+  <path d="M1305 660 L1355 660 L1355 125 L1338 125" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="1374" y="392" font-size="11" fill="#fcd34d" transform="rotate(-90 1374 392)" text-anchor="middle">許可した宛先のみ通過</text>
 
   <!-- ===== legend ===== -->
-  <rect x="40" y="730" width="620" height="100" rx="10" fill="#1e293b" stroke="#475569"/>
-  <text x="60" y="758" font-size="13" font-weight="bold" fill="#e2e8f0">凡例</text>
-  <line x1="60" y1="780" x2="110" y2="780" stroke="#60a5fa" stroke-width="2.5"/>
-  <text x="120" y="784" font-size="12" fill="#cbd5e1">制御プレーン（IAM 認可・CloudTrail 記録）</text>
-  <line x1="60" y1="808" x2="110" y2="808" stroke="#2dd4bf" stroke-width="2.5"/>
-  <text x="120" y="812" font-size="12" fill="#cbd5e1">データプレーン（JWE トークン認可）</text>
-  <line x1="430" y1="780" x2="480" y2="780" stroke="#fbbf24" stroke-width="2.5"/>
-  <text x="490" y="784" font-size="12" fill="#cbd5e1">VPC 経由の egress</text>
-  <line x1="430" y1="808" x2="480" y2="808" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="490" y="812" font-size="12" fill="#cbd5e1">監査・管理</text>
+  <rect x="40" y="760" width="660" height="100" rx="10" fill="#1e293b" stroke="#475569"/>
+  <text x="60" y="788" font-size="13" font-weight="bold" fill="#e2e8f0">凡例</text>
+  <line x1="60" y1="812" x2="110" y2="812" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="120" y="816" font-size="12" fill="#cbd5e1">制御プレーン（IAM 認可・CloudTrail 記録）</text>
+  <line x1="60" y1="840" x2="110" y2="840" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="120" y="844" font-size="12" fill="#cbd5e1">データプレーン（JWE トークン認可）</text>
+  <line x1="450" y1="812" x2="500" y2="812" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="510" y="816" font-size="12" fill="#cbd5e1">VPC 経由の egress</text>
+  <line x1="450" y1="840" x2="500" y2="840" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="510" y="844" font-size="12" fill="#cbd5e1">監査・管理</text>
 
   <!-- footnote -->
-  <text x="780" y="650" text-anchor="middle" font-size="11" fill="#64748b">DB の中身は MicroVM と Anthropic API の間のみを往復する</text>
+  <text x="800" y="655" text-anchor="middle" font-size="11" fill="#64748b">DB の中身は MicroVM と Anthropic API の間のみを往復する</text>
 </svg>
