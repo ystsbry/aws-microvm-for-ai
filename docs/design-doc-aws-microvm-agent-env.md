@@ -96,6 +96,45 @@ MicroVM を「エージェント用の隔離環境を必要なときだけ払い
 - **棄却しない代替案**: 個人の常用開発機としては EC2 + SSM が引き続き適切（エディタ連携・状態永続性で優位）。用途で使い分ける
 - **作業成果の永続化**: 状態がセッション限りのため、作業ディレクトリは EFS（VPC egress 経由で NFS マウント）か git push で外に出す設計とする
 
+### IaC とスクリプトの責務分担
+
+境界は「MicroVM の API に触るかどうか」。MicroVM サービス自体（イメージ・コネクタ・起動・トークン）は Terraform プロバイダ未対応のため、そこから先は AWS CLI / SDK をスクリプトで実行する。
+
+| 層 | 手段 | 実行者・頻度 |
+|---|---|---|
+| VPC / Firewall / IAM / S3 / EFS | Terraform | インフラチーム、変更時のみ |
+| イメージ作成・更新 | スクリプト（CI 推奨） | Dockerfile 変更時 |
+| egress connector 作成 | スクリプト | ネットワークチーム、ほぼ一度 |
+| 起動・接続・終了 | CLI ラッパー | 開発者、毎日 |
+
+**① Terraform で管理する層（長寿命・宣言的）**
+
+- ネットワーク: VPC、プライベートサブネット、ルートテーブル、NAT Gateway
+- egress 統制: Network Firewall（または egress プロキシ）と、Anthropic API・パッケージレジストリのみ許可するルール
+- セキュリティグループ: コネクタ用 SG と、RDS 側にその SG からの接続を許可するルール
+- S3 バケット: イメージ zip の置き場（イメージと同一リージョン必須）
+- IAM: MicroVM の実行ロール、開発者に `run-microvm` / `create-microvm-shell-auth-token` / `terminate-microvm` のみ許可する Identity Center の Permission Set
+- EFS: 永続化用のファイルシステムとマウントターゲット（採用する場合）
+
+**② スクリプトで一度だけ実行する層（セットアップ）**
+
+長寿命なので本来は IaC に置きたいが、Terraform リソースが存在しないため CLI をスクリプト化する。
+
+- イメージ作成: Dockerfile + `/run` フック一式を zip → S3 アップロード → `create-microvm-image`。イメージ更新に備え、CI パイプラインで「Dockerfile 変更 → 再ビルド」を自動化するのが現実的
+- VPC egress connector 作成: Terraform の output（サブネット ID・SG ID）を入力にコネクタを作成。ネットワークチームがこのスクリプトのみ実行し、開発者にはコネクタ ID を配る権限分離が可能
+
+`null_resource` + `local-exec` で Terraform に包む手もあるが、state がドリフトを検知できず削除・再作成の追従も手動になるため、「Terraform の output を読むセットアップスクリプト」として分離するほうが運用は楽。
+
+**③ スクリプトで日常的に実行する層（払い出し・接続）**
+
+仮に Terraform 対応があっても state 管理すべきでない領域。MicroVM は最大8時間で消えるエフェメラルな存在のため。
+
+- `run-microvm`（ingress に `SHELL_INGRESS`、egress にコネクタ ID、idle-policy / maximum-duration 指定）
+- `create-microvm-shell-auth-token --expiration-in-minutes 30` → 接続
+- `terminate-microvm`
+
+開発者体験としては、この3操作を `agent-vm up` / `agent-vm shell` / `agent-vm down` のような CLI ラッパー（Makefile やシェルスクリプトで十分）にまとめて配布する。コネクタ ID・イメージ ID はラッパーの設定ファイルに焼き込み、開発者が MicroVM API を意識せずに使えるようにする。
+
 ### リスク・注意点
 
 - **エンドポイント制約**: MicroVM の専用エンドポイント前に ALB や CloudFront を置けず、カスタムドメインも不可。ブラウザ IDE を中で動かす場合は、トークン更新と WebSocket サブプロトコルを処理するローカルプロキシを挟むのが推奨パターン。Remote SSH 前提の Zed 連携と相性が悪いのもこのため
@@ -103,7 +142,7 @@ MicroVM を「エージェント用の隔離環境を必要なときだけ払い
 - **サスペンド復帰時の外部接続**: DB コネクションや期限付きトークンはサスペンド中に切れている可能性があるため、再接続前提で使う
 - **スナップショット共通化の罠**: イメージビルド時に生成したシークレットや接続は全 MicroVM で共有される。個別の値は `/run` フックで起動後に生成すること
 - **プラットフォーム制約**: ARM64（Graviton）のみ。S3 バケットとコネクタはイメージと同一リージョン必須
-- **IaC の限界**: Terraform 未対応。イメージとコネクタまでは IaC 化できるが、起動は SDK 経由となるため、払い出しスクリプト／CLI ラッパーの整備が必要
+- **IaC の限界**: MicroVM の API（イメージ・コネクタ・起動・トークン）は Terraform 未対応。責務分担は「IaC とスクリプトの責務分担」の通りで、セットアップスクリプトと開発者向け CLI ラッパーの整備が前提となる
 - **新しいサービス**: 情報が少なく、仕様変更やベストプラクティスの変化に追従するコストを見込む
 
 ## 前回の案との位置づけ
